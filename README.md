@@ -203,6 +203,32 @@ scp Worm_Defender-instaladores.zip wormdefender@100.117.110.35:/home/wormdefende
 
 | Que caracter genera                         | Combinación                                              |
 |-------------------------------|------------------------------------------------------------------------|
-| ` | `                         | Alt + 124                                                              |
+| " | "                         | " Alt + 124 "                                                             |
 | ` *** `                       | ******                                                                 |
 | ` *** `                       | ******                                                                 |
+
+---
+
+
+📜
+## Licencia
+
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+You are free to:
+- Share
+- Adapt
+- Redistribute
+
+Under the following terms:
+- Attribution — You must give appropriate credit.
+
+https://creativecommons.org/licenses/by/4.0/
+
+---
+🧠
+## Conclusión
+Un breve resumen de los comandos que mas se pueden y que he utilizado, realizo este readme para tener mas cerca los comandos que puedo necesitar tener a mano y recordarlos de forma rapida y sencilla.
+
+
+
