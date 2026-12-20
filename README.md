@@ -11,6 +11,7 @@ Esta parte se centra en:
 - [Ipconfig](#ipconfig)
 - [Copiar_scp](#copiar_scp)
 - [Alternativas_scp](#alternativas_scp)
+- [Comandos_Buscar_legible](#comandos_Buscar_legible)
 - [Expresiones_Regulares](#expresiones_Regulares)
 ---
 
@@ -198,16 +199,61 @@ scp Worm_Defender-instaladores.zip wormdefender@100.117.110.35:/home/wormdefende
   d*[A-Za-z]{2,}\d*[A-Za-z]{2,}\d*[A-Za-z]{3,}\d*\w*
   ```
 
-### Abreviaturas_teclado
-## 6. Abrevituras de teclado
+### 6.Comandos_Buscar_legible
+## Y algo muy útil para ver tamaños legibles:
 
-| Que caracter genera                         | Combinación                                              |
+```bash
+  find . -type f -size +100M -exec ls -lh {} \;
+```
+
+### Abreviaturas_teclado
+## 7. Abrevituras de teclado
+
+| Que caracter genera           | Combinación                                                            |
 |-------------------------------|------------------------------------------------------------------------|
-| " | "                         | " Alt + 124 "                                                             |
+| " | "                         | " Alt + 124 "                                                          |
 | ` *** `                       | ******                                                                 |
 | ` *** `                       | ******                                                                 |
 
 ---
+
+### Revisar_Certificado_SSL/TLS_SITIO_WEB
+## 8. Revisar sitio web
+
+## certificado SSL/TLS de un sitio web: el que hace que salga el candado en https://. Se conecta a securizame.com como lo haría un navegador, descarga su certificado y te muestra lo importante. No modifica nada, solo consulta.
+
+## Qué hace cada parte : Primera línea, conectarse y pedir el certificado:
+
+```bash
+  echo | openssl s_client -connect securizame.com:443 -servername securizame.com 2>/dev/null | \  openssl x509 -noout -issuer -dates -subject -ext subjectAltName
+```
+
+
+| Parte                         | Qué Hace                                                                                                                                          |
+|-------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------|
+| echo |                        | Manda una entrada vacía para que la conexión se cierre sola en vez de quedarse esperando.                                                         |
+| openssl s_client              | Abre una conexión TLS como si fuera un cliente (un navegador).                                                                                    |
+| -connect securizame.com:443   | Servidor y puerto. El 443 es el puerto de HTTPS.                                                                                                  |
+| -servername securizame.com    | Activa SNI: le dice al servidor qué dominio quieres. Hace falta porque un mismo servidor puede alojar muchos sitios, cada uno con su certificado. |
+| 2>/dev/null                   | Oculta los mensajes técnicos de la conexión.                                                                                                      |
+| | (al final)                  | Pasa el resultado al siguiente comando.                                                                                                           |
+
+
+## Segunda Linea, leer el certificado: 
+
+| Parte               | Qué Muestra                                                                                                                                          |
+|---------------------|---------------------------------------------------------------------------------------------------------------------------------------------------|
+| openssl x509        | Lee e interpreta el certificado.                                                                                                                  |
+| -noout              | No imprime el certificado en bruto (ese bloque largo de letras).                                                                                  |
+| -issuer             | Quién lo emitió, por ejemplo Let's Encrypt, DigiCert o Sectigo.                                                                                   |
+| -dates              | Activa SNI: le dice al servidor qué dominio quieres. Hace falta porque un mismo servidor puede alojar muchos sitios, cada uno con su certificado. |
+| -subject            | Oculta los mensajes técnicos de la conexión.                                                                                                      |
+| -ext subjectAltName | Todos los dominios que cubre, por ejemplo securizame.com y www.securizame.com.                                                                    |
+
+## Para qué sirve
+Saber si un certificado está por vencer o ya venció. Es la causa más común del error "conexión no segura".
+Comprobar que el certificado cubre el dominio correcto.
+Ver qué entidad lo emitió, algo útil en auditorías de seguridad o para detectar certificados sospechosos.
 
 
 📜
